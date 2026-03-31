@@ -5,7 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Frontend domain where the Vite app will be running (usually port 5173 by default)
-const ALLOWED_DOMAIN = "http://localhost:5173";
+const ALLOWED_DOMAIN = "https://hls-murex.vercel.app";
 
 // Set up CORS to allow requests ONLY from the frontend domain
 app.use(cors({
