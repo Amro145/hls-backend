@@ -15,7 +15,7 @@ app.use(cors({
         // for STRICT frontend checks, we reject empty origins
         if (!origin) return callback(null, false);
         
-        if (origin === ALLOWED_DOMAIN) {
+        if (origin.startsWith(ALLOWED_DOMAIN)) {
             return callback(null, true);
         } else {
             return callback(new Error('CORS policy violation! Request from unauthorized origin.'));
@@ -58,3 +58,5 @@ app.listen(PORT, () => {
     console.log(`Backend server running accurately on port ${PORT}`);
     console.log(`Strict CORS setup enforcing origin: ${ALLOWED_DOMAIN}`);
 });
+
+module.exports = app;
